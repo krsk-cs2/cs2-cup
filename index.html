@@ -1,0 +1,77 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Кубок школ Красноярска по CS2</title>
+<meta name="claude:search" content="Страница школьного турнира по Counter-Strike 2 в Красноярске: даты, правила, призы и сетка на 32 команды. Заявка подаётся через Telegram-бота.">
+<style id="css">@import url("https://fonts.googleapis.com/css2?family=Russo+One&family=Exo+2:wght@400;700&display=swap");
+:root{--bg:#141b24;--fg:#e8edf2;--card:#1f2a37;--line:#3a4b5e;--acc:#f2a93b;--ct:#6cb2eb;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:60px}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "Exo 2",system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:0 16px 32px}
+nav{position:sticky;top:env(safe-area-inset-top,0);z-index:11;display:flex;gap:8px;padding:10px 0;background:var(--bg)}
+nav a{flex:1;text-align:center;color:var(--fg);text-decoration:none;border-bottom:3px solid var(--line);padding:6px}nav a:hover,nav a:focus{border-color:var(--acc)}
+h1,h2,.col>b,.pz b{font-family:"Russo One",system-ui,sans-serif;font-weight:400}
+h1{font-size:clamp(2rem,9vw,4rem);line-height:1.05;margin:0 0 12px;text-transform:uppercase}
+header{margin:16px 0;padding:28px 20px;background:linear-gradient(115deg,var(--card) 70%,var(--acc) 70% 73%,var(--card) 73% 76%,var(--ct) 76% 79%,var(--card) 79%);clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px))}
+header p{max-width:34em;background:var(--card)}
+h2{margin:36px 0 12px;border-left:6px solid var(--acc);padding-left:10px}
+.btn{display:inline-block;background:var(--acc);color:#141b24;border:0;padding:14px 22px;font-weight:700;text-decoration:none;cursor:pointer;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.pz{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.pz div{background:var(--card);border-top:4px solid var(--line);padding:12px 4px}.pz div:first-child{border-color:var(--acc)}.pz b{display:block;font-size:clamp(1.2rem,6vw,2rem)}
+li{margin-bottom:6px}li::marker{color:var(--acc)}
+.grid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:12px}
+.col{min-width:200px;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+button{font:inherit}.m{background:var(--card);border-left:3px solid var(--ct)}.m button{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;padding:8px 10px}.m button+button{border-top:1px solid var(--line)}.m button:not(:disabled){cursor:pointer}.m .w{color:var(--acc);font-weight:700}
+#ed{border:2px dashed var(--acc);padding:12px;margin-top:32px}#ed input,#ed textarea{width:100%;font:inherit;margin:4px 0 12px;background:var(--card);color:var(--fg);border:1px solid var(--line);padding:8px}
+.rules{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.rules li{background:var(--card);padding:12px 14px;margin:0;border-top:3px solid var(--ct);transition:transform .2s,border-color .2s}.rules li:hover{transform:translateY(-4px);border-color:var(--acc)}.rules b{display:block;color:var(--acc);font-family:"Russo One",sans-serif;font-weight:400}
+.time{list-style:none;padding:0 0 0 18px;border-left:3px solid var(--line)}.time li{position:relative;padding:8px 0}.time li::before{content:"";position:absolute;left:-26px;top:14px;width:13px;height:13px;background:var(--acc);transform:rotate(45deg)}
+#timer{display:flex;gap:8px;margin:12px 0}#timer span{background:var(--bg);border-bottom:3px solid var(--acc);padding:8px 10px;text-align:center;min-width:70px;font-size:13px}#timer b{display:block;font:400 26px "Russo One",sans-serif}
+.pz div{transition:transform .2s}.pz div:hover{transform:scale(1.05)}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body><main id="page"></main><template id="tpl">
+<nav><a href="#prizes">Призы</a><a href="#rules">Правила</a><a href="#bracket">Сетка</a></nav>
+<header><h1>Кубок школ Красноярска по CS2</h1><p>Онлайн-турнир 5 на 5 для школьников 13–18 лет, до 16 команд. Заявки до 3 января 2027 года.</p><p id="news"></p><div id="timer"></div><p id="apply"></p><p><a href="https://t.me/+7y9iuGYxhspiZWJi" target="_blank" style="color:var(--ct)">Группа в Telegram</a> · <a href="https://discord.gg/3nYGVdDWA" target="_blank" style="color:var(--ct)">Discord</a></p></header>
+<h2 id="prizes">Призы</h2><div class="pz"><div><b>5000 ₽</b>1 место</div><div><b>2500 ₽</b>2 место</div><div><b>1000 ₽</b>3 место</div></div>
+<p>Суммы при 16 командах. Взнос 1000 ₽ с команды.</p>
+<h2>Расписание</h2><ul class="time"><li>5 января: 1/8 финала, 4 матча утром и 4 после обеда, до 1 победы</li><li>6 января: четвертьфиналы, до 2 побед</li><li>8 января: полуфиналы, до 2 побед</li><li>10 января: матч за 3-е место (до 2 побед) и финал (до 3 побед)</li></ul>
+<h2 id="rules">Правила</h2><ul class="rules">
+<li><b>Возраст</b>Участникам 13–18 лет.</li>
+<li><b>Состав</b>До 8 игроков: 5 основных и до 3 запасных.</li>
+<li><b>Замены</b>До 3 на команду за турнир.</li>
+<li><b>Где играем</b>Приватные лобби xplay.gg, на матче судья. Каждый играет со своего Steam.</li>
+<li><b>Опоздание</b>Больше 15 минут: техническое поражение.</li>
+<li><b>Честная игра</b>Читы и чужой аккаунт: дисквалификация команды.</li>
+<li><b>Споры</b>Жалобу подаёт капитан, судья решает по записи матча или демке.</li>
+<li><b>Формат</b>1/8 до 1 победы, четвертьфиналы и полуфиналы до 2, финал до 3.</li>
+<li><b>Призы</b>Приз делится поровну между всеми, кто сыграл хотя бы один матч.</li>
+<li><b>Взнос</b>1000 ₽ с команды.</li>
+<li><b>Исключения</b>По согласованию с организатором можно изменить состав, замены, время матчей, правило об опоздании и формат.</li>
+</ul>
+<h2 id="bracket">Сетка</h2><p>Листайте вбок. Названия появятся после жеребьёвки.</p>
+<div class="grid" id="grid"></div>
+<p>Организатор в Telegram: <a href="https://t.me/amx_ru" target="_blank" style="color:inherit">@amx_ru</a></p>
+</template><script type="application/json" id="data">{"bot":"krsk_cs2_cup_bot","news":"","teams":[],"win":{}}</script><script id="app">
+let S=JSON.parse(document.getElementById("data").textContent),edit=false;
+const $=i=>document.getElementById(i);
+$("page").append($("tpl").content.cloneNode(true));
+function draw(){
+ $("news").textContent=S.news;
+ const a=$("apply");a.textContent="";
+ if(/^\w+$/.test(S.bot)){const l=document.createElement("a");l.className="btn";l.href="https://t.me/"+S.bot;l.target="_blank";l.textContent="Подать заявку в Telegram";a.append(l)}else a.textContent="Приём заявок в Telegram скоро откроется.";
+ const g=$("grid");g.textContent="";
+ let prev=Array.from({length:16},(_,i)=>({n:S.teams.length?S.teams[i]||"—":"Команда "+(i+1),ok:S.teams.length>0}));
+ ["1/8","Четвертьфинал","Полуфинал","Финал"].forEach((name,r)=>{
+  const c=document.createElement("div");c.className="col";const h=document.createElement("b");h.textContent=name;c.append(h);const next=[];
+  for(let i=0;i<prev.length/2;i++){
+   const p=[prev[2*i],prev[2*i+1]],k=r+"-"+i,m=document.createElement("div");m.className="m";
+   let w=S.win[k];
+   if(p[0].ok&&p[1].n==="—")w=0;if(p[1].ok&&p[0].n==="—")w=1;
+   p.forEach((t,j)=>{const b=document.createElement("button");b.textContent=t.n;if(w===j&&t.ok)b.className="w";
+    b.disabled=!(edit&&p[0].ok&&p[1].ok&&p[0].n!=="—"&&p[1].n!=="—");
+    b.onclick=()=>{if(S.win[k]===j)delete S.win[k];else S.win[k]=j;
+     for(let q=r+1,x=i>>1;q<4;q++,x>>=1)delete S.win[q+"-"+x];draw()};m.append(b)});
+   c.append(m);next.push(p[w]&&p[w].ok?p[w]:{n:"Победитель "+name+" №"+(i+1),ok:false})}
+  g.append(c);prev=next})}
+draw();
+function tick(){const d=Date.parse("2027-01-05T00:00:00+07:00")-Date.now(),t=$("timer");
+ if(d<=0){t.textContent="Турнир начался!";return}
+ t.innerHTML=[[d/864e5,"дней"],[d/36e5%24,"часов"],[d/6e4%60,"минут"],[d/1e3%60,"секунд"]].map(x=>"<span><b>"+Math.floor(x[0])+"</b>"+x[1]+"</span>").join("")}
+tick();setInterval(tick,1000);
+
+</script></body></html>
