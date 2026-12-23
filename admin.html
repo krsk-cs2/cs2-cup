@@ -1,0 +1,55 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Редактор кубка</title><style>
+body{margin:0 auto;max-width:600px;padding:16px;background:#141b24;color:#e8edf2;font:16px/1.4 system-ui,sans-serif;color-scheme:dark}
+input,textarea,button{box-sizing:border-box;width:100%;font:inherit;padding:12px;margin:4px 0;background:#1f2a37;color:#e8edf2;border:1px solid #3a4b5e;border-radius:6px}
+h2{color:#f2a93b;font-size:20px;margin:24px 0 8px}.m{margin-bottom:12px;border-left:3px solid #6cb2eb;padding-left:8px}.w{background:#f2a93b;color:#141b24;font-weight:700}
+#bar{position:sticky;bottom:0;background:#141b24;padding:8px 0}#save{background:#f2a93b;color:#141b24;font-weight:700}
+</style></head><body>
+<h1>Редактор кубка</h1>
+<input id="key" type="password" placeholder="Ключ GitHub" autocomplete="off"><button id="go">Войти</button>
+<div id="form" hidden>
+<h2>Объявление</h2><input id="news">
+<h2>Призы, ₽</h2><input id="p0" inputmode="numeric"><input id="p1" inputmode="numeric"><input id="p2" inputmode="numeric">
+<h2>Расписание (по строке на день)</h2><textarea id="sch" rows="6"></textarea>
+<h2>Команды</h2><div id="teams"></div>
+<h2>Победители: нажмите на команду</h2><div id="br"></div>
+<div id="bar"><button id="save">Сохранить на сайт</button></div></div>
+<p id="st"></p>
+<script>
+const API="https://api.github.com/repos/faddejrabenko22-prog/cs2-cup/contents/data.json";
+const $=i=>document.getElementById(i);
+let S={bot:"krsk_cs2_cup_bot",news:"",teams:[],win:{},prizes:["7000","3500","1500"],
+schedule:"5 января: 1/8 финала, до 1 победы\n6 января: четвертьфиналы, до 2 побед\n8 января: полуфиналы, до 2 побед\n10 января: матч за 3-е место (до 2 побед) и финал (до 3 побед)"},sha;
+try{$("key").value=localStorage.getItem("gh")||""}catch(e){}
+const gh=(o={})=>fetch(API+(o.method?"":"?t="+Date.now()),{...o,headers:{Authorization:"Bearer "+$("key").value.trim(),Accept:"application/vnd.github+json"}});
+function bracket(){
+ const box=$("br");box.textContent="";
+ let prev=Array.from({length:16},(_,i)=>S.teams[i]||"");
+ ["1/8","Четвертьфинал","Полуфинал","Финал"].forEach((n,r)=>{
+  const h=document.createElement("p");h.textContent=n;box.append(h);const next=[];
+  for(let i=0;i<prev.length/2;i++){const k=r+"-"+i,p=[prev[2*i],prev[2*i+1]],m=document.createElement("div");m.className="m";
+   p.forEach((t,j)=>{const b=document.createElement("button");b.textContent=t||"—";b.disabled=!(p[0]&&p[1]);if(S.win[k]===j)b.className="w";
+    b.onclick=()=>{if(S.win[k]===j)delete S.win[k];else S.win[k]=j;for(let q=r+1,x=i>>1;q<4;q++,x>>=1)delete S.win[q+"-"+x];bracket()};m.append(b)});
+   box.append(m);next.push(p[S.win[k]]||"")}
+  prev=next})}
+for(let i=0;i<16;i++){const e=document.createElement("input");e.id="t"+i;e.placeholder="Команда "+(i+1);
+ e.onchange=()=>{S.teams[i]=e.value.trim();S.win={};bracket()};$("teams").append(e)}
+$("go").onclick=async()=>{
+ $("st").textContent="Загружаю…";
+ try{const r=await gh();
+  if(r.ok){const j=await r.json();sha=j.sha;Object.assign(S,JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,""))))))}
+  else if(r.status!==404)throw r.status;
+  try{localStorage.setItem("gh",$("key").value.trim())}catch(e){}
+  $("news").value=S.news;S.prizes.forEach((v,i)=>$("p"+i).value=v);$("sch").value=S.schedule;
+  for(let i=0;i<16;i++)$("t"+i).value=S.teams[i]||"";
+  bracket();$("form").hidden=false;$("st").textContent=""
+ }catch(e){$("st").textContent="Не получилось войти. Проверьте ключ и интернет."}};
+$("save").onclick=async()=>{
+ S.news=$("news").value.trim();S.prizes=[0,1,2].map(i=>$("p"+i).value.trim());S.schedule=$("sch").value;
+ S.teams=Array.from({length:16},(_,i)=>$("t"+i).value.trim());
+ if(!S.teams.some(x=>x))S.teams=[];
+ $("st").textContent="Сохраняю…";
+ try{const r=await gh({method:"PUT",body:JSON.stringify({message:"update",sha,content:btoa(unescape(encodeURIComponent(JSON.stringify(S))))})});
+  if(!r.ok)throw r.status;sha=(await r.json()).content.sha;$("st").textContent="Сохранено. Сайт обновится через 1–3 минуты."
+ }catch(e){$("st").textContent="Не сохранилось (код "+e+"). Проверьте права ключа."}};
+</script></body></html>

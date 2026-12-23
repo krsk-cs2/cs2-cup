@@ -27,7 +27,7 @@ button{font:inherit}.m{background:var(--card);border-left:3px solid var(--ct)}.m
 </style></head><body><main id="page"></main><template id="tpl">
 <nav><a href="#prizes">Призы</a><a href="#rules">Правила</a><a href="#bracket">Сетка</a></nav>
 <header><h1>Кубок школ Красноярска по CS2</h1><p>Онлайн-турнир 5 на 5 для школьников 13–18 лет, до 16 команд. Заявки до 3 января 2027 года.</p><p id="news"></p><div id="timer"></div><p id="apply"></p><p><a href="https://t.me/+7y9iuGYxhspiZWJi" target="_blank" style="color:var(--ct)">Группа в Telegram</a> · <a href="https://discord.gg/3nYGVdDWA" target="_blank" style="color:var(--ct)">Discord</a></p></header>
-<h2 id="prizes">Призы</h2><div class="pz"><div><b>5000 ₽</b>1 место</div><div><b>2500 ₽</b>2 место</div><div><b>1000 ₽</b>3 место</div></div>
+<h2 id="prizes">Призы</h2><div class="pz"><div><b>7000 ₽</b>1 место</div><div><b>3500 ₽</b>2 место</div><div><b>1500 ₽</b>3 место</div></div>
 <p>Суммы при 16 командах. Взнос 1000 ₽ с команды.</p>
 <h2>Расписание</h2><ul class="time"><li>5 января: 1/8 финала, 4 матча утром и 4 после обеда, до 1 победы</li><li>6 января: четвертьфиналы, до 2 побед</li><li>8 января: полуфиналы, до 2 побед</li><li>10 января: матч за 3-е место (до 2 побед) и финал (до 3 побед)</li></ul>
 <h2 id="rules">Правила</h2><ul class="rules">
@@ -69,6 +69,9 @@ function draw(){
    c.append(m);next.push(p[w]&&p[w].ok?p[w]:{n:"Победитель "+name+" №"+(i+1),ok:false})}
   g.append(c);prev=next})}
 draw();
+fetch("data.json?"+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;Object.assign(S,d);draw();
+ if(d.prizes)document.querySelectorAll(".pz b").forEach((b,i)=>b.textContent=d.prizes[i]+" ₽");
+ if(d.schedule){const u=document.querySelector(".time");u.textContent="";d.schedule.split("\n").filter(x=>x.trim()).forEach(x=>{const l=document.createElement("li");l.textContent=x;u.append(l)})}}).catch(()=>{});
 function tick(){const d=Date.parse("2027-01-05T00:00:00+07:00")-Date.now(),t=$("timer");
  if(d<=0){t.textContent="Турнир начался!";return}
  t.innerHTML=[[d/864e5,"дней"],[d/36e5%24,"часов"],[d/6e4%60,"минут"],[d/1e3%60,"секунд"]].map(x=>"<span><b>"+Math.floor(x[0])+"</b>"+x[1]+"</span>").join("")}
