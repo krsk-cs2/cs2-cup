@@ -69,12 +69,26 @@ function draw(){
    c.append(m);next.push(p[w]&&p[w].ok?p[w]:{n:"Победитель "+name+" №"+(i+1),ok:false})}
   g.append(c);prev=next})}
 draw();
-fetch("data.json?"+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;Object.assign(S,d);draw();
+fetch("data.json?"+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;Object.assign(S,d);draw();rosters();judges();
  if(d.prizes)document.querySelectorAll(".pz b").forEach((b,i)=>b.textContent=d.prizes[i]+" ₽");
  if(d.schedule){const u=document.querySelector(".time");u.textContent="";d.schedule.split("\n").filter(x=>x.trim()).forEach(x=>{const l=document.createElement("li");l.textContent=x;u.append(l)})}}).catch(()=>{});
+function rosters(){
+ let box=$("ros");if(!box){box=document.createElement("section");box.id="ros";$("page").append(box)}
+ box.textContent="";const list=(S.rosters||[]).map((r,i)=>[r,S.teams[i]]).filter(x=>x[1]&&x[0]&&x[0].p.length);
+ if(!list.length)return;const h=document.createElement("h2");h.textContent="Составы";box.append(h);
+ list.forEach(([r,name])=>{const d=document.createElement("details"),sm=document.createElement("summary"),u=document.createElement("ul");
+  d.style.cssText="background:var(--card);padding:12px;margin-bottom:8px;border-left:3px solid var(--acc)";
+  sm.textContent=name+(r.school?" · школа "+r.school:"");
+  r.p.forEach(([nick,elo,sur,cls])=>{const l=document.createElement("li");l.textContent=[nick,elo&&"ELO "+elo,sur,cls&&cls+" класс"].filter(Boolean).join(" · ");u.append(l)});
+  d.append(sm,u);box.append(d)})}
+function judges(){
+ let box=$("jud");if(!box){box=document.createElement("section");box.id="jud";$("page").append(box)}
+ box.textContent="";const h=document.createElement("h2");h.textContent="Судьи";const g=document.createElement("div");g.className="pz";g.style.gridTemplateColumns="repeat(2,1fr)";
+ for(let i=0;i<4;i++){const [n,e]=(S.judges||[])[i]||[];const d=document.createElement("div"),b=document.createElement("b");b.style.fontSize="20px";b.textContent=n||"Судья "+(i+1);d.append(b,e?"ELO "+e:"скоро");g.append(d)}
+ box.append(h,g)}
 function tick(){const d=Date.parse("2027-01-05T00:00:00+07:00")-Date.now(),t=$("timer");
  if(d<=0){t.textContent="Турнир начался!";return}
  t.innerHTML=[[d/864e5,"дней"],[d/36e5%24,"часов"],[d/6e4%60,"минут"],[d/1e3%60,"секунд"]].map(x=>"<span><b>"+Math.floor(x[0])+"</b>"+x[1]+"</span>").join("")}
-tick();setInterval(tick,1000);
+judges();tick();setInterval(tick,1000);
 
 </script></body></html>

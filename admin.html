@@ -12,6 +12,8 @@ h2{color:#f2a93b;font-size:20px;margin:24px 0 8px}.m{margin-bottom:12px;border-l
 <h2>Призы, ₽</h2><input id="p0" inputmode="numeric"><input id="p1" inputmode="numeric"><input id="p2" inputmode="numeric">
 <h2>Расписание (по строке на день)</h2><textarea id="sch" rows="6"></textarea>
 <h2>Команды</h2><div id="teams"></div>
+<h2>Составы</h2><p>Один игрок на строке: ник; эло</p><div id="rs"></div>
+<h2>Судьи</h2><div id="jd"></div>
 <h2>Победители: нажмите на команду</h2><div id="br"></div>
 <div id="bar"><button id="save">Сохранить на сайт</button></div></div>
 <p id="st"></p>
@@ -34,6 +36,10 @@ function bracket(){
   prev=next})}
 for(let i=0;i<16;i++){const e=document.createElement("input");e.id="t"+i;e.placeholder="Команда "+(i+1);
  e.onchange=()=>{S.teams[i]=e.value.trim();S.win={};bracket()};$("teams").append(e)}
+ for(let i=0;i<16;i++){const d=document.createElement("details");
+ d.innerHTML='<summary>Команда '+(i+1)+'</summary><textarea id="r'+i+'" rows="8" placeholder="ник; эло"></textarea>';
+ $("rs").append(d)}
+ for(let i=0;i<4;i++)$("jd").insertAdjacentHTML("beforeend",'<input id="jn'+i+'" placeholder="Судья '+(i+1)+': ник"><input id="je'+i+'" inputmode="numeric" placeholder="Судья '+(i+1)+': эло">');
 $("go").onclick=async()=>{
  $("st").textContent="Загружаю…";
  try{const r=await gh();
@@ -42,12 +48,16 @@ $("go").onclick=async()=>{
   try{localStorage.setItem("gh",$("key").value.trim())}catch(e){}
   $("news").value=S.news;S.prizes.forEach((v,i)=>$("p"+i).value=v);$("sch").value=S.schedule;
   for(let i=0;i<16;i++)$("t"+i).value=S.teams[i]||"";
+  for(let i=0;i<16;i++){const r=(S.rosters||[])[i]||{p:[]};$("r"+i).value=r.p.map(x=>x[0]+"; "+x[1]).join("\n")}
+  for(let i=0;i<4;i++){const j=(S.judges||[])[i]||["",""];$("jn"+i).value=j[0];$("je"+i).value=j[1]}
   bracket();$("form").hidden=false;$("st").textContent=""
  }catch(e){$("st").textContent="Не получилось войти. Проверьте ключ и интернет."}};
 $("save").onclick=async()=>{
  S.news=$("news").value.trim();S.prizes=[0,1,2].map(i=>$("p"+i).value.trim());S.schedule=$("sch").value;
  S.teams=Array.from({length:16},(_,i)=>$("t"+i).value.trim());
  if(!S.teams.some(x=>x))S.teams=[];
+ S.rosters=Array.from({length:16},(_,i)=>({p:$("r"+i).value.split("\n").filter(x=>x.trim()).slice(0,8).map(l=>{const [n="",e=""]=l.split(";").map(x=>x.trim());return[n,e]})}));
+ S.judges=Array.from({length:4},(_,i)=>[$("jn"+i).value.trim(),$("je"+i).value.trim()]);
  $("st").textContent="Сохраняю…";
  try{const r=await gh({method:"PUT",body:JSON.stringify({message:"update",sha,content:btoa(unescape(encodeURIComponent(JSON.stringify(S))))})});
   if(!r.ok)throw r.status;sha=(await r.json()).content.sha;$("st").textContent="Сохранено. Сайт обновится через 1–3 минуты."
