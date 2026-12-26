@@ -11,14 +11,14 @@ h2{color:#f2a93b;font-size:20px;margin:24px 0 8px}.m{margin-bottom:12px;border-l
 <h2>Объявление</h2><input id="news">
 <h2>Призы, ₽</h2><input id="p0" inputmode="numeric"><input id="p1" inputmode="numeric"><input id="p2" inputmode="numeric">
 <h2>Расписание (по строке на день)</h2><textarea id="sch" rows="6"></textarea>
-<h2>Команды</h2><div id="teams"></div>
+<h2>Команды</h2><div id="teams"></div><button id="draw">🎲 Жеребьёвка</button>
 <h2>Составы</h2><p>Один игрок на строке: ник; эло</p><div id="rs"></div>
 <h2>Судьи</h2><div id="jd"></div>
 <h2>Победители: нажмите на команду</h2><div id="br"></div>
 <div id="bar"><button id="save">Сохранить на сайт</button></div></div>
 <p id="st"></p>
 <script>
-const API="https://api.github.com/repos/faddejrabenko22-prog/cs2-cup/contents/data.json";
+const API="https://api.github.com/repos/krsk-cs2/cs2-cup/contents/data.json";
 const $=i=>document.getElementById(i);
 let S={bot:"krsk_cs2_cup_bot",news:"",teams:[],win:{},prizes:["7000","3500","1500"],
 schedule:"5 января: 1/8 финала, до 1 победы\n6 января: четвертьфиналы, до 2 побед\n8 января: полуфиналы, до 2 побед\n10 января: матч за 3-е место (до 2 побед) и финал (до 3 побед)"},sha;
@@ -40,6 +40,15 @@ for(let i=0;i<16;i++){const e=document.createElement("input");e.id="t"+i;e.place
  d.innerHTML='<summary>Команда '+(i+1)+'</summary><textarea id="r'+i+'" rows="8" placeholder="ник; эло"></textarea>';
  $("rs").append(d)}
  for(let i=0;i<4;i++)$("jd").insertAdjacentHTML("beforeend",'<input id="jn'+i+'" placeholder="Судья '+(i+1)+': ник"><input id="je'+i+'" inputmode="numeric" placeholder="Судья '+(i+1)+': эло">');
+const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+$("draw").onclick=()=>{
+ const list=[];for(let i=0;i<16;i++){const t=$("t"+i).value.trim();if(t)list.push([t,$("r"+i).value])}
+ if(list.length<2){alert("Впишите хотя бы две команды");return}
+ if(!confirm("Перемешать команды? Отмеченные победители сбросятся."))return;
+ const slots=[...mix([0,2,4,6,8,10,12,14]),...mix([1,3,5,7,9,11,13,15])],res=Array.from({length:16},()=>["",""]);
+ mix(list).forEach((x,i)=>res[slots[i]]=x);
+ res.forEach(([t,r],i)=>{$("t"+i).value=t;$("r"+i).value=r;S.teams[i]=t});
+ S.win={};bracket();$("st").textContent="Команды перемешаны. Нажмите «Сохранить на сайт»."};
 $("go").onclick=async()=>{
  $("st").textContent="Загружаю…";
  try{const r=await gh();
